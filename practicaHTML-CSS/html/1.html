@@ -1,0 +1,160 @@
+ .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Ventana emergente */
+    .popup {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.6s ease;
+      transform: scale(0.95);
+    }
+
+    .popup h2 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      color: #e0f2f1;
+    }
+
+    .popup p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #c8e6c9;
+    }
+
+    /* Botones */
+    .option-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      margin: 8px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #00a1c9, #00ffc3);;
+      color: white;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0, 150, 136, 0.4);
+    }
+
+    .option-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(38, 166, 154, 0.8);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+
+    .thank-you {
+      font-size: 1.2rem;
+      color: #b2dfdb;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎬 Bienvenido a J-B</h1>
+   <header>
+    <div class="logo"><h1>J-B.com</h1></div>
+
+    <nav class="nav-links">
+      <a href="#pelis">Películas</a>
+      <a href="#series">Series</a>
+      <a href="#documentales">Documentales</a>
+    </nav>
+
+    <form class="search-bar">
+      <input type="text" placeholder="Buscar..." />
+      <button>🔍</button>
+    </form>
+  </header>
+
+  <!-- Ventana emergente -->
+  <div class="overlay" id="overlay">
+    <div class="popup" id="popup">
+      <h2>¿Quieres que te recomiende algo hoy? 🍿</h2>
+      <p>Puedo mostrarte películas según tu estado de ánimo o compañía.</p>
+      <button class="option-btn" onclick="iniciarRecomendacion()">Sí, claro</button>
+      <button class="option-btn" onclick="cerrarPopup()">No, gracias</button>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const popup = document.getElementById('popup');
+
+    // Mostrar popup automáticamente
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        overlay.classList.add('active');
+        document.body.style.overflow = "hidden";
+      }, 800);
+    });
+
+    // Cerrar popup
+    function cerrarPopup() {
+      overlay.classList.remove('active');
+      document.body.style.overflow = "auto";
+    }
+
+    // Primera pregunta
+    function iniciarRecomendacion() {
+      popup.innerHTML = `
+        <h2>¿Cómo te sientes hoy? 😊</h2>
+        <p>Selecciona una opción para ajustar tus sugerencias.</p>
+        <button class="option-btn" onclick="preguntaCompania('feliz')">Feliz</button>
+        <button class="option-btn" onclick="preguntaCompania('relajado')">Relajado</button>
+        <button class="option-btn" onclick="preguntaCompania('triste')">Triste</button>
+      `;
+    }
+
+    // Segunda pregunta
+    function preguntaCompania(estado) {
+      popup.innerHTML = `
+        <h2>¿Con quién estás viendo hoy?</h2>
+        <p>Selecciona una opción:</p>
+        <button class="option-btn" onclick="mostrarGracias('${estado}','solo')">Solo</button>
+        <button class="option-btn" onclick="mostrarGracias('${estado}','pareja')">En pareja</button>
+        <button class="option-btn" onclick="mostrarGracias('${estado}','familia')">En familia</button>
+      `;
+    }
+
+    // Mensaje final
+    function mostrarGracias(estado, compania) {
+      let mensaje = "";
+      if (compania === "solo") mensaje = "🎥 Perfecto para un plan tranquilo contigo mismo.";
+      if (compania === "pareja") mensaje = "💞 Tenemos dramas románticos y comedias ideales.";
+      if (compania === "familia") mensaje = "👨‍👩‍👧 ¡Películas familiares para todos!";
+
+      popup.innerHTML = `
+        <h2>¡Listo! 🌟</h2>
+        <p>${mensaje}</p>
+        <button class="option-btn" onclick="cerrarPopup()">Ver recomendaciones</button>
+      `;
+    }
+  </script>

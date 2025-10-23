@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Bienvenido a J-B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: 
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.6)),
+        url("../img/inicio1.png") center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+      position: relative;
+      min-height: 100vh; /* ✅ Permite crecer según contenido */
+      overflow-x: hidden;
+    }
+
+    /* Capa sutil para contraste */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 0;
+    }
+
+    /* Botón superior de inicio de sesión */
+    .login-top {
+      position: absolute;
+      top: 25px;
+      right: 40px;
+      z-index: 2;
+    }
+
+    .login-top a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      background: linear-gradient(90deg, #00a1c9, #00ffc3);
+      padding: 10px 22px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0, 200, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .login-top a:hover {
+      background: linear-gradient(90deg, #00a1c9, #00ffc3);;
+      transform: scale(1.05);
+    }
+
+    /* Contenido principal directamente sobre el fondo */
+    .welcome-container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      padding: 0 20px;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .welcome-container h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 56px;
+      color: #18f5df;
+      margin-bottom: 15px;
+      text-shadow: 0 0 12px rgba(0,0,0,0.6);
+    }
+
+    .welcome-container p {
+      font-size: 20px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 35px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    .email-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .email-form input[type="email"] {
+      flex: 1;
+      padding: 14px 18px;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    .email-form input[type="email"]:focus {
+      border-color: #f5c518;
+      background: rgba(0,0,0,0.7);
+      box-shadow: 0 0 8px #f5c518;
+    }
+
+    .email-form button {
+      padding: 14px 24px;
+      background: linear-gradient(90deg, #00a1c9, #00ffc3);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0 0 12px rgba(0, 200, 255, 0.4);
+    }
+
+    .email-form button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0, 200, 255, 0.6);
+      background: linear-gradient(90deg, #00a1c9, #00ffc3);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .welcome-container h1 {
+        font-size: 42px;
+      }
+      .email-form {
+        flex-direction: column;
+      }
+      .email-form button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Botón superior -->
+  <div class="login-top">
+    <a href="index.html">Iniciar sesión</a>
+  </div>
+
+  <!-- Texto directamente sobre el fondo -->
+  <div class="welcome-container">
+    <h1>Bienvenido a J-B 🎬</h1>
+    <p>¿Quieres empezar con nosotros?<br>Solo 10 USD mensuales.</p>
+
+    <form class="email-form" action="registro.html" method="GET">
+      <input type="email" name="email" placeholder="Ingresa tu correo electrónico" required>
+      <button type="submit">Empezar ahora</button>
+    </form>
+  </div>
+</body>
+</html>
